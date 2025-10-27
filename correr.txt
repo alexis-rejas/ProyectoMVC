@@ -1,0 +1,1 @@
+para crear el contenedor y lo demas ---docker-compose up -d  ---
