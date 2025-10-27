@@ -5,14 +5,15 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
-private static final String URL = "jdbc:mysql://localhost:3306/sumak_mikuy";
+    // Para Docker usa "mysql", para local usa "localhost"
+    private static final String HOST = System.getenv().getOrDefault("DB_HOST", "localhost");
+    private static final String URL = "jdbc:mysql://" + HOST + ":3306/sumak_mikuy";
     private static final String USER = "root";
     private static final String PASSWORD = "feliperejas123";
 
     public static Connection getConnection() throws SQLException {
-    Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-    conn.setAutoCommit(true); // 🔥 asegura que los cambios se confirmen automáticamente
-    return conn;
-}
-
+        Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+        conn.setAutoCommit(true);
+        return conn;
+    }
 }

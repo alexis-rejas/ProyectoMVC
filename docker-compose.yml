@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mi_base_datos
+    environment:
+      MYSQL_ROOT_PASSWORD: feliperejas123
+      MYSQL_DATABASE: sumak_mikuy
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - datos_mysql:/var/lib/mysql
+
+volumes:
+  datos_mysql:
